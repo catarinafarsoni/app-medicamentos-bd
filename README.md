@@ -11,11 +11,11 @@ Aplicativo mobile assistivo que ajuda a pessoa a lembrar de tomar seus remédios
 
 | Nome | Usuário no GitHub | Parte do código (commit) |
 |------|-------------------|--------------------------|
-| [Nome] | catarinafarsoni | [ex.: 01_schema_base.sql] |
-| [Nome] | gabiangelicacl| [ex.: 02_lgpd.sql] |
-| [Nome] | catarinafarsoni| [ex.: 03_cuidador_preferencias.sql] |
-| [Nome] | ccampagnolli0-star | [ex.: 04_auditoria.sql] |
-| [Nome] | ccampagnolli0-star| [ex.: 05_dados_teste.sql] |
+| Catarina | catarinafarsoni |  01_schema_base.sql |
+| Gabriela | gabiangelicacl|  02_lgpd.sql |
+| Catarina | catarinafarsoni|  03_cuidador_preferencias.sql |
+| Carolina | ccampagnolli0-star | 04_auditoria.sql |
+| Carolina| ccampagnolli0-star|  05_dados_teste.sql |
 
 ## Como executar
 
