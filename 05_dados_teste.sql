@@ -51,20 +51,6 @@ WHERE estoque_atual < estoque_minimo;
 SELECT u.nome, COUNT(m.id) AS total_medicamentos
 FROM usuario u
 LEFT JOIN medicamento m ON u.id = m.usuario_id
-WHERE m.usuario_id = 1
-ORDER BY r.data_prevista;
--- 2) Quantas doses de cada status (GROUP BY)
-SELECT status, COUNT(*) AS total
-FROM registro_dose
-GROUP BY status;
--- 3) Medicamentos com estoque abaixo do mínimo
-SELECT nome, estoque_atual, estoque_minimo
-FROM medicamento
-WHERE estoque_atual < estoque_minimo;
--- 4) Usuários e quantidade de medicamentos, inclusive quem não tem (LEFT JOIN)
-SELECT u.nome, COUNT(m.id) AS total_medicamentos
-FROM usuario u
-LEFT JOIN medicamento m ON u.id = m.usuario_id
 GROUP BY u.nome;
 -- 5) Consentimentos ativos (não revogados)
 SELECT u.nome, c.finalidade, c.concedido_em
