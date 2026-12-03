@@ -13,7 +13,6 @@ CREATE TABLE cuidador_vinculo (
   FOREIGN KEY (paciente_id) REFERENCES usuario(id) ON DELETE CASCADE,
   FOREIGN KEY (cuidador_id) REFERENCES usuario(id) ON DELETE CASCADE,
   FOREIGN KEY (consentimento_id) REFERENCES consentimento(id),
-  CHECK (paciente_id <> cuidador_id),
   CONSTRAINT uq_vinculo UNIQUE (paciente_id, cuidador_id)
 );
 
