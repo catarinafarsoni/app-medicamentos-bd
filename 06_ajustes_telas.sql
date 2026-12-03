@@ -28,7 +28,7 @@ FROM registro_dose r
 INNER JOIN horario_medicamento h ON r.horario_id = h.id
 INNER JOIN medicamento m ON h.medicamento_id = m.id
 WHERE m.usuario_id = 1
-  AND r.data_prevista BETWEEN '2026-11-12' AND '2026-11-18'
+  AND r.data_prevista BETWEEN '2026-11-12' AND '2026-11-18 23:59:59'
 GROUP BY DATE(r.data_prevista)
 ORDER BY dia;
 
