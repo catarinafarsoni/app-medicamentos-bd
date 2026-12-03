@@ -2,8 +2,7 @@
 USE app_medicamentos;
 INSERT INTO termo_versao (tipo, versao, texto, vigente_desde) VALUES
 ('termos_uso', '1.0', '[TEXTO DOS TERMOS DE USO]', '2026-11-18'),
-('politica_privacidade', '1.0', '[TEXTO DA POLÍTICA DE PRIVACIDADE]', '2026-11-
-18');
+('politica_privacidade', '1.0', '[TEXTO DA POLÍTICA DE PRIVACIDADE]', '2026-11-18');
 INSERT INTO usuario (nome, email, senha_hash, data_nascimento) VALUES
 ('Usuário Teste', 'teste@exemplo.com', 'HASH_DE_EXEMPLO_1', '1950-05-10'),
 ('Cuidador Teste', 'cuidador@exemplo.com', 'HASH_DE_EXEMPLO_2', '1985-03-22');
@@ -59,3 +58,17 @@ INNER JOIN usuario u ON c.usuario_id = u.id
 WHERE c.revogado_em IS NULL;
 -- 6) Últimos registros de auditoria
 SELECT * FROM log_auditoria ORDER BY data_hora DESC LIMIT 5;
+-- Tylenol: 2 comprimidos, às 07:30 e às 08:00 (como no card do Figma)
+INSERT INTO medicamento (usuario_id, nome, forma, dose, quantidade_por_dose,
+                         data_inicio, estoque_atual, estoque_minimo)
+VALUES (1, 'Tylenol', 'comprimido', '500 mg', 2, '2026-11-01', 30, 10);
+
+SET @tylenol = LAST_INSERT_ID();
+
+INSERT INTO horario_medicamento (medicamento_id, horario)
+VALUES (@tylenol, '07:30:00'), (@tylenol, '08:00:00');
+
+INSERT INTO registro_dose (horario_id, data_prevista)
+SELECT id, CONCAT('2026-11-18 ', horario)
+FROM horario_medicamento
+WHERE medicamento_id = @tylenol;
